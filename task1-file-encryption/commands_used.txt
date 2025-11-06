@@ -1,0 +1,26 @@
+TASK 1: FILE ENCRYPTION COMMANDS
+
+Step 1: Generate RSA Key Pair
+openssl genrsa -out private.pem 2048
+openssl rsa -in private.pem -pubout -out public.pem
+
+Step 2: Generate AES Key and IV
+openssl rand -out aes_key.bin 32
+openssl rand -out aes_iv.bin 16
+
+Step 3: Encrypt with AES-256
+openssl enc -aes-256-cbc -in message.txt -out message_aes_encrypted.bin -K $(xxd -p -c 256 aes_key.bin) -iv $(xxd -p -c 256 aes_iv.bin)
+
+Step 4: Decrypt with AES-256
+openssl enc -aes-256-cbc -d -in message_aes_encrypted.bin -out message_aes_decrypted.txt -K $(xxd -p -c 256 aes_key.bin) -iv $(xxd -p -c 256 aes_iv.bin)
+
+Step 5: Encrypt AES key with RSA (Hybrid Approach)
+openssl pkeyutl -encrypt -inkey public.pem -pubin -in aes_key.bin -out message_rsa_encrypted.bin
+
+Step 6: Decrypt AES key with RSA
+openssl pkeyutl -decrypt -inkey private.pem -in message_rsa_encrypted.bin -out aes_key_decrypted.bin
+
+Step 7: Verify Results
+diff message.txt message_aes_decrypted.txt
+diff aes_key.bin aes_key_decrypted.bin
+

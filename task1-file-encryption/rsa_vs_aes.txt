@@ -1,0 +1,17 @@
+RSA vs AES
+
+RSA:
+- Slow
+- Small data only
+- Uses public/private keys
+- Good for key exchange
+
+AES:
+- Fast
+- Large files
+- Uses single key
+- Good for bulk encryption
+
+Real world uses both:
+RSA encrypts the AES key
+AES encrypts the data

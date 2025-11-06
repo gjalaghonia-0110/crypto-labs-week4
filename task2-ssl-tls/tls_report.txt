@@ -1,0 +1,25 @@
+TLS/SSL HTTPS REPORT
+
+1. TLS HANDSHAKE
+Client sends hello with supported ciphers
+Server responds with chosen cipher
+Server sends certificate
+Keys are exchanged
+Connection encrypted
+
+2. MITM PROTECTION
+Certificate validation - server must have valid cert signed by trusted CA
+If attacker tries to intercept, their cert won't be trusted
+Browser shows warning if cert is invalid
+HSTS forces HTTPS to prevent downgrade attacks
+
+3. HTTPS USAGE
+Encrypts all web traffic
+Protects passwords and data
+Verifies website identity
+Used by all secure websites
+
+TESTED: google.com
+Protocol: TLS 1.3
+Cipher: TLS_AES_256_GCM_SHA384
+Certificate valid and trusted

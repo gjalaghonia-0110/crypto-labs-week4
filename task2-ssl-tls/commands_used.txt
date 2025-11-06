@@ -1,0 +1,28 @@
+TASK 2: SSL/TLS ANALYSIS COMMANDS
+
+Step 1: Connect to HTTPS server and view certificates
+openssl s_client -connect google.com:443 -showcerts < /dev/null
+
+Step 2: Extract certificate details
+openssl s_client -connect google.com:443 < /dev/null 2>&1 | openssl x509 -text -noout > certificate_details.txt
+
+Step 3: Get cipher suite information
+openssl s_client -connect google.com:443 < /dev/null 2>&1 | grep -E "Cipher|Protocol|Verify" > cipher_info.txt
+
+Step 4: Get issuer and validity
+openssl s_client -connect google.com:443 < /dev/null 2>&1 | openssl x509 -noout -issuer -dates > issuer_validity.txt
+
+Step 5: Test TLS versions
+openssl s_client -connect google.com:443 -tls1_2 < /dev/null 2>&1 | grep Protocol
+openssl s_client -connect google.com:443 -tls1_3 < /dev/null 2>&1 | grep Protocol
+
+Step 6: Capture TLS handshake with tcpdump (requires sudo)
+sudo tcpdump -i any -w tls_capture.pcap port 443 and host google.com
+
+Step 7: Alternative - Use Wireshark GUI
+1. Open Wireshark
+2. Start capture on your network interface
+3. Filter: tcp.port == 443
+4. Visit https://google.com in browser
+5. Stop capture and save
+
